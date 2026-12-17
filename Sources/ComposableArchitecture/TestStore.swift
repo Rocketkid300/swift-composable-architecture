@@ -1,4 +1,5 @@
 @_spi(Internals) import CasePaths
+import Clocks
 import Combine
 import ConcurrencyExtras
 import CustomDump
@@ -573,8 +574,9 @@ public final class TestStore<State: Equatable, Action> {
     self.assertNoReceivedActions(fileID: fileID, filePath: filePath, line: line, column: column)
     Task.cancel(id: OnFirstAppearID())
     let duration = duration ?? self.timeout
-    let clock = ContinuousClock()
-    let deadline = clock.now.advanced(by: duration)
+    let clock = CompatContinuousClock()
+    let deadline = clock.now.advanced(
+      by: CompatDuration(seconds: duration.components.seconds, attoseconds: duration.components.attoseconds))
     await Task.megaYield()
     while !self.reducer.inFlightEffects.isEmpty {
       guard clock.now < deadline
@@ -1848,8 +1850,9 @@ extension TestStore {
     column: UInt
   ) async {
     let duration = duration ?? self.timeout
-    let clock = ContinuousClock()
-    let deadline = clock.now.advanced(by: duration)
+    let clock = CompatContinuousClock()
+    let deadline = clock.now.advanced(
+      by: CompatDuration(seconds: duration.components.seconds, attoseconds: duration.components.attoseconds))
 
     await Task.megaYield()
     while !Task.isCancelled {
