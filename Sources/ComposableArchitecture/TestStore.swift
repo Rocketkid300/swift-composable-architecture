@@ -574,12 +574,12 @@ public final class TestStore<State: Equatable, Action> {
     self.assertNoReceivedActions(fileID: fileID, filePath: filePath, line: line, column: column)
     Task.cancel(id: OnFirstAppearID())
     let duration = duration ?? self.timeout
-    let clock = CompatContinuousClock()
-    let deadline = clock.now.advanced(
-      by: CompatDuration(seconds: duration.components.seconds, attoseconds: duration.components.attoseconds))
+    let deadline = DispatchTime.now().uptimeNanoseconds
+      + UInt64(duration.components.seconds) * 1_000_000_000
+      + UInt64(duration.components.attoseconds) / 1_000_000_000
     await Task.megaYield()
     while !self.reducer.inFlightEffects.isEmpty {
-      guard clock.now < deadline
+      guard DispatchTime.now().uptimeNanoseconds < deadline
       else {
         let timeoutMessage =
           duration != self.timeout
@@ -1850,9 +1850,9 @@ extension TestStore {
     column: UInt
   ) async {
     let duration = duration ?? self.timeout
-    let clock = CompatContinuousClock()
-    let deadline = clock.now.advanced(
-      by: CompatDuration(seconds: duration.components.seconds, attoseconds: duration.components.attoseconds))
+    let deadline = DispatchTime.now().uptimeNanoseconds
+      + UInt64(duration.components.seconds) * 1_000_000_000
+      + UInt64(duration.components.attoseconds) / 1_000_000_000
 
     await Task.megaYield()
     while !Task.isCancelled {
@@ -1867,7 +1867,7 @@ extension TestStore {
         else { return }
       }
 
-      guard clock.now < deadline
+      guard DispatchTime.now().uptimeNanoseconds < deadline
       else {
         let suggestion: String
         if self.reducer.inFlightEffects.isEmpty {
