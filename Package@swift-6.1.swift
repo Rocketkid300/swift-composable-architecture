@@ -54,11 +54,6 @@ let package = Package(
   targets: [
     .target(
       name: "ComposableArchitecture",
-      exclude: [
-        "Internal/Deprecations.swift",
-        "Observation/NavigationStack+Observation.swift",
-        "TestStore.swift",
-      ],
       dependencies: [
         "ComposableArchitectureMacros",
         .product(name: "CasePaths", package: "swift-case-paths"),
@@ -75,6 +70,11 @@ let package = Package(
         .product(name: "Sharing", package: "swift-sharing"),
         .product(name: "SwiftUINavigation", package: "swift-navigation"),
         .product(name: "UIKitNavigation", package: "swift-navigation"),
+      ],
+      exclude: [
+        "Internal/Deprecations.swift",
+        "Observation/NavigationStack+Observation.swift",
+        "TestStore.swift",
       ],
       resources: [
         .process("Resources/PrivacyInfo.xcprivacy")
