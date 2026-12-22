@@ -210,7 +210,6 @@ extension UIBindable {
   }
 }
 
-@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension NavigationStack {
   /// Drives a navigation stack with a store.
   ///
@@ -266,7 +265,6 @@ public struct _NavigationDestinationViewModifier<
   fileprivate let line: UInt
   fileprivate let column: UInt
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func body(content: Content) -> some View {
     content
       .environment(\.navigationDestinationType, State.self)
@@ -342,7 +340,6 @@ extension NavigationLink where Destination == Never {
   ///   - line: The line.
   ///   - column: The column.
   @MainActor
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public init<P, L: View>(
     state: P?,
     @ViewBuilder label: () -> L,

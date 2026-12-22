@@ -1186,7 +1186,6 @@ public struct NavigationStackStore<State, Action, Root: View, Destination: View>
     )
   }
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public var body: some View {
     NavigationStack(
       path: self.viewStore.binding(
@@ -2151,7 +2150,6 @@ extension View {
   }
 
   @preconcurrency @MainActor
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func navigationDestination<State, Action, Destination: View>(
     store: Store<PresentationState<State>, PresentationAction<Action>>,
     @ViewBuilder destination: @escaping (_ store: Store<State, Action>) -> Destination
@@ -2967,7 +2965,6 @@ extension View {
       "Further scope the store into the 'state' and 'action' cases, instead. For more information, see the following article: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/migratingto1.5#Enum-driven-navigation-APIs"
   )
   @preconcurrency @MainActor
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func navigationDestination<
     State,
     Action,
@@ -3381,7 +3378,6 @@ extension TestStore {
     message:
       "Use the version of this operator with case key paths, instead. See the following migration guide for more information: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/migratingto1.4#Using-case-key-paths"
   )
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value>(
     _ actionCase: AnyCasePath<Action, Value>,
     timeout duration: Duration? = nil,
@@ -3632,7 +3628,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func finish(
     timeout nanoseconds: UInt64,
     fileID: StaticString = #fileID,
@@ -3655,7 +3650,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive(
     _ expectedAction: Action,
     timeout nanoseconds: UInt64,
@@ -3683,7 +3677,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive(
     _ isMatching: (_ action: Action) -> Bool,
     timeout nanoseconds: UInt64,
@@ -3710,7 +3703,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value>(
     _ actionCase: CaseKeyPath<Action, Value>,
     timeout nanoseconds: UInt64,
@@ -3737,7 +3729,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value: Equatable>(
     _ actionCase: CaseKeyPath<Action, Value>,
     _ value: Value,
@@ -3767,7 +3758,6 @@ extension TestStore {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value>(
     _ actionCase: AnyCasePath<Action, Value>,
     timeout nanoseconds: UInt64,
@@ -3796,7 +3786,6 @@ extension TestStoreTask {
     message: "Use the overload that takes a 'Duration' timeout, instead."
   )
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func finish(
     timeout nanoseconds: UInt64,
     fileID: StaticString = #fileID,
@@ -3814,7 +3803,6 @@ extension TestStoreTask {
   }
 }
 
-@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension Duration {
   fileprivate init(nanoseconds: UInt64) {
     self =

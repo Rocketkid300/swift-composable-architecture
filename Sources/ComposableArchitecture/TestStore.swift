@@ -493,7 +493,6 @@ public final class TestStore<State: Equatable, Action> {
   /// This is the default timeout used in all methods that take an optional timeout, such as
   /// ``receive(_:timeout:assert:fileID:file:line:column:)-8zqxk`` and
   /// ``finish(timeout:fileID:file:line:column:)-klnc``.
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public var timeout: Duration
 
   private let fileID: StaticString
@@ -536,7 +535,6 @@ public final class TestStore<State: Equatable, Action> {
     column: UInt = #column
   ) {
     let sharedChangeTracker = SharedChangeTracker()
-    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     let reducer = Dependencies.withDependencies {
       prepareDependencies(&$0)
       sharedChangeTracker.track(&$0)
@@ -566,7 +564,6 @@ public final class TestStore<State: Equatable, Action> {
   ///   - filePath: The filePath.
   ///   - line: The line.
   ///   - column: The column.
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func finish(
     timeout duration: Duration? = nil,
     fileID: StaticString = #fileID,
@@ -577,7 +574,6 @@ public final class TestStore<State: Equatable, Action> {
     self.assertNoReceivedActions(fileID: fileID, filePath: filePath, line: line, column: column)
     Task.cancel(id: OnFirstAppearID())
     let duration = duration ?? self.timeout
-    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     let deadline = DispatchTime.now().uptimeNanoseconds
       + UInt64(duration.components.seconds) * 1_000_000_000
       + UInt64(duration.components.attoseconds) / 1_000_000_000
@@ -585,12 +581,10 @@ public final class TestStore<State: Equatable, Action> {
     while !self.reducer.inFlightEffects.isEmpty {
       guard DispatchTime.now().uptimeNanoseconds < deadline
       else {
-        @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
         let timeoutMessage =
           duration != self.timeout
           ? #"try increasing the duration of this assertion's "timeout""#
           : #"configure this assertion with an explicit "timeout""#
-        @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
         let suggestion = """
           There are effects in-flight. If the effect that delivers this action uses a \
           clock/scheduler (via "receive(on:)", "delay", "debounce", etc.), make sure that you wait \
@@ -1300,7 +1294,6 @@ extension TestStore where Action: Equatable {
   ///   - filePath: The filePath.
   ///   - line: The line.
   ///   - column: The column.
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive(
     _ expectedAction: Action,
     timeout duration: Duration? = nil,
@@ -1321,7 +1314,6 @@ extension TestStore where Action: Equatable {
     )
   }
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   private func _receiveExpectedAction(
     _ expectedAction: Action,
     timeout duration: Duration? = nil,
@@ -1493,7 +1485,6 @@ extension TestStore {
   ///   - line: The line.
   ///   - column: The column.
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive(
     _ isMatching: (_ action: Action) -> Bool,
     timeout duration: Duration? = nil,
@@ -1514,7 +1505,6 @@ extension TestStore {
     )
   }
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   private func _receiveMatchingAction(
     _ isMatching: (_ action: Action) -> Bool,
     timeout duration: Duration? = nil,
@@ -1597,7 +1587,6 @@ extension TestStore {
   ///   - line: The line.
   ///   - column: The column.
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value>(
     _ actionCase: CaseKeyPath<Action, Value>,
     timeout duration: Duration? = nil,
@@ -1618,7 +1607,6 @@ extension TestStore {
     )
   }
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   func _receive<Value>(
     _ actionCase: AnyCasePath<Action, Value>,
     timeout duration: Duration? = nil,
@@ -1694,7 +1682,6 @@ extension TestStore {
   ///   - line: The line.
   ///   - column: The column.
   @_disfavoredOverload
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func receive<Value: Equatable>(
     _ actionCase: CaseKeyPath<Action, Value>,
     _ value: Value,
@@ -1854,7 +1841,6 @@ extension TestStore {
     self.reducer.state = state
   }
 
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   private func receiveAction(
     matching predicate: (Action) -> Bool,
     timeout duration: Duration?,
@@ -1864,7 +1850,6 @@ extension TestStore {
     column: UInt
   ) async {
     let duration = duration ?? self.timeout
-    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     let deadline = DispatchTime.now().uptimeNanoseconds
       + UInt64(duration.components.seconds) * 1_000_000_000
       + UInt64(duration.components.attoseconds) / 1_000_000_000
@@ -1891,7 +1876,6 @@ extension TestStore {
             expected to deliver this action have been cancelled?
             """
         } else {
-          @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
           let timeoutMessage =
             duration != self.timeout
             ? #"try increasing the duration of this assertion's "timeout""#
@@ -2268,7 +2252,6 @@ extension TestStore {
 /// in-flight effects in the test store.
 ///
 /// See ``StoreTask`` for the analog provided to ``Store``.
-@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 public struct TestStoreTask: Hashable, Sendable {
   fileprivate let rawValue: Task<Void, Never>?
   fileprivate let timeout: Duration
@@ -2306,7 +2289,6 @@ public struct TestStoreTask: Hashable, Sendable {
   ///   - filePath: The filePath.
   ///   - line: The line.
   ///   - column: The column.
-  @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
   public func finish(
     timeout duration: Duration? = nil,
     fileID: StaticString = #fileID,
@@ -2314,7 +2296,6 @@ public struct TestStoreTask: Hashable, Sendable {
     line: UInt = #line,
     column: UInt = #column
   ) async {
-    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     let duration = duration ?? self.timeout
     await Task.megaYield()
     do {
@@ -2328,12 +2309,10 @@ public struct TestStoreTask: Hashable, Sendable {
         group.cancelAll()
       }
     } catch {
-      @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
       let timeoutMessage =
         duration != self.timeout
         ? #"try increasing the duration of this assertion's "timeout""#
         : #"configure this assertion with an explicit "timeout""#
-      @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
       let suggestion = """
         If this task delivers its action using a clock/scheduler (via "sleep(for:)", \
         "timer(interval:)", etc.), make sure that you wait enough time for it to \
