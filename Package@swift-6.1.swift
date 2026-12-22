@@ -54,6 +54,11 @@ let package = Package(
   targets: [
     .target(
       name: "ComposableArchitecture",
+      exclude: [
+        "Internal/Deprecations.swift",
+        "Observation/NavigationStack+Observation.swift",
+        "TestStore.swift",
+      ],
       dependencies: [
         "ComposableArchitectureMacros",
         .product(name: "CasePaths", package: "swift-case-paths"),
