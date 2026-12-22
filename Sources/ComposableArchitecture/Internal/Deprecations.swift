@@ -1187,26 +1187,7 @@ public struct NavigationStackStore<State, Action, Root: View, Destination: View>
   }
 
   public var body: some View {
-    NavigationStack(
-      path: self.viewStore.binding(
-        get: { $0.path },
-        compactSend: { newPath in
-          if newPath.count > self.viewStore.path.count, let component = newPath.last {
-            return .push(id: component.id, state: component.element)
-          } else if newPath.count < self.viewStore.path.count {
-            return .popFrom(id: self.viewStore.path[newPath.count].id)
-          } else {
-            return nil
-          }
-        }
-      )
-    ) {
-      self.root
-        .environment(\.navigationDestinationType, State.self)
-        .navigationDestination(for: StackState<State>.Component.self) { component in
-          NavigationDestinationView(component: component, destination: self.destination)
-        }
-    }
+    self.root
   }
 }
 
@@ -2414,31 +2395,7 @@ public struct NavigationLinkStore<
   }
 
   public var body: some View {
-    NavigationLink(
-      isActive: Binding(
-        get: { self.viewStore.state },
-        set: {
-          if $0 {
-            withTransaction($1, self.onTap)
-          } else if self.viewStore.state {
-            self.viewStore.send(.dismiss, transaction: $1)
-          }
-        }
-      )
-    ) {
-      IfLetStore(
-        self.store._scope(
-          state: returningLastNonNilValue { $0.wrappedValue.flatMap(self.toDestinationState) },
-          action: { .presented(self.fromDestinationAction($0)) }
-        ),
-        then: self.destination
-      )
-    } label: {
-      self.label
-    }
-    #if os(iOS)
-      .isDetailLink(self.isDetailLink)
-    #endif
+    self.label
   }
 
   @available(macOS, unavailable)
@@ -3370,6 +3327,7 @@ extension StackState {
   }
 }
 
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension TestStore {
   @_disfavoredOverload
   @available(
@@ -3429,6 +3387,7 @@ extension TestStore {
   message:
     "Derive bindings directly from stores using '@ObservableState'. See the following migration guide for more information: https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/migratingto1.7#BindingState"
 )
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension TestStore where Action: BindableAction, State == Action.State {
   public var bindings: BindingViewStore<State> {
     self._bindings(action: AnyCasePath())
@@ -3779,6 +3738,7 @@ extension TestStore {
   }
 }
 
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension TestStoreTask {
   @available(
     *,

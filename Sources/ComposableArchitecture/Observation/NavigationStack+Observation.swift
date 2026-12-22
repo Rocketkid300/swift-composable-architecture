@@ -210,6 +210,7 @@ extension UIBindable {
   }
 }
 
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension NavigationStack {
   /// Drives a navigation stack with a store.
   ///
@@ -267,14 +268,6 @@ public struct _NavigationDestinationViewModifier<
 
   public func body(content: Content) -> some View {
     content
-      .environment(\.navigationDestinationType, State.self)
-      .navigationDestination(for: StackState<State>.Component.self) { component in
-        destination(
-          store.scope(
-            component: component, fileID: fileID, filePath: filePath, line: line, column: column)
-        )
-        .environment(\.navigationDestinationType, State.self)
-      }
   }
 }
 
@@ -321,6 +314,7 @@ extension Store {
   }
 }
 
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 extension NavigationLink where Destination == Never {
   /// Creates a navigation link that presents the view corresponding to an element of
   /// ``StackState``.
